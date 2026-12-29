@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Tab Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <img src="../icons/icon48.png" alt="" class="logo" width="32" height="32" />
+        <div>
+          <h1>Focus Tab</h1>
+          <p class="subtitle">
+            Scroll Brave's vertical tab strip to your active tab on startup or on demand.
+          </p>
+        </div>
+      </header>
+
+      <form id="settings-form" class="card">
+        <label class="toggle-row">
+          <span class="label-text">
+            <strong>Auto-focus on browser startup</strong>
+            <small>Automatically scroll to the active tab after Brave restores your session.</small>
+          </span>
+          <input type="checkbox" id="autoFocusOnStartup" />
+        </label>
+
+        <label class="toggle-row">
+          <span class="label-text">
+            <strong>Focus all restored windows</strong>
+            <small>Apply startup focus to every restored normal window, not just the focused one.</small>
+          </span>
+          <input type="checkbox" id="focusAllWindowsOnStartup" />
+        </label>
+
+        <div class="field-row">
+          <label for="startupDelayMs" class="label-text">
+            <strong>Startup delay (ms)</strong>
+            <small>Wait time before focusing on startup so session restore finishes laying out tabs.</small>
+          </label>
+          <input
+            type="number"
+            id="startupDelayMs"
+            min="0"
+            max="15000"
+            step="100"
+          />
+        </div>
+
+        <div class="field-row">
+          <label for="switchDelayMs" class="label-text">
+            <strong>Switch settle delay (ms)</strong>
+            <small>Pause between switching away and back so Brave scrolls the vertical tab strip.</small>
+          </label>
+          <input
+            type="number"
+            id="switchDelayMs"
+            min="20"
+            max="1000"
+            step="10"
+          />
+        </div>
+
+        <div class="field-column">
+          <label for="strategy" class="label-text">
+            <strong>Focus strategy</strong>
+            <small>
+              Brave does not expose a direct vertical-tab scroll API, so Focus Tab triggers a brief
+              tab-selection nudge to make Brave scroll natively.
+            </small>
+          </label>
+          <select id="strategy">
+            <option value="auto">Auto (Recommended) — Use an already-loaded tab, or a temporary blank tab</option>
+            <option value="temp-tab">Always use temporary blank tab — Never wakes sleeping tabs</option>
+            <option value="switch-neighbor">Always switch to adjacent tab — No temporary tab created</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="test-btn" class="btn-secondary">Test Focus Now</button>
+          <button type="button" id="reset-btn" class="btn-ghost">Reset Defaults</button>
+          <span id="status" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <footer class="hint">
+        <strong>Keyboard shortcut:</strong> Default is <code>Alt+Shift+F</code>. You can customize it
+        at <code>brave://extensions/shortcuts</code>.
+      </footer>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

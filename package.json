@@ -1,0 +1,10 @@
+{
+  "name": "focus-tab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Brave/Chromium browser extension that focuses the vertical tab strip on the currently active tab.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
